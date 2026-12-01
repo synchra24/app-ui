@@ -1,0 +1,62 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Документация/Формы, события и нативный ввод" />
+
+# Формы и события
+
+```html
+<form id="shift">
+  <s24-stack>
+    <s24-input name="shift" label="Название смены" required></s24-input>
+    <s24-select name="equipment" label="Оборудование" required></s24-select>
+    <s24-checkbox name="confirmed" required>Данные проверены</s24-checkbox>
+    <s24-button type="submit" variant="primary">Сохранить</s24-button>
+    <s24-button type="reset">Сбросить</s24-button>
+  </s24-stack>
+</form>
+```
+
+```js
+const select = document.querySelector("s24-select");
+select.options = [
+  { value: "4", label: "ТФК № 4", description: "Участок упаковки" },
+];
+document.getElementById("shift").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const values = Object.fromEntries(new FormData(event.currentTarget));
+  // Проверка прав и сохранение — через разрешённый API/SDK.
+});
+```
+
+Кнопка submit проверяет обязательные поля и создаёт отменяемое событие `submit`.
+Автоматической отправки формы в сеть нет: это работает и в защищённом окне сервиса.
+У каждого сохраняемого поля должен быть `name`. Недоступные поля не входят в
+FormData, неотмеченные флажки не передают значение; отмеченный без value передаёт `on`.
+Reset восстанавливает значения HTML-атрибутов `value` и `checked`.
+
+| Компонент                        | Событие    | Данные                          |
+| -------------------------------- | ---------- | ------------------------------- |
+| input / textarea                 | s24-input  | detail.value при вводе          |
+| input / textarea / select / tabs | s24-change | detail.value                    |
+| checkbox / radio / switch        | s24-change | detail.checked, detail.value    |
+| dialog                           | s24-close  | detail.returnValue              |
+| мобильный редактор               | s24-error  | detail.message при ошибке моста |
+
+События всплывают через границы Shadow DOM. Их можно слушать на отдельном поле
+или родительском острове. `options` селекта — массив JavaScript, а не JSON-атрибут.
+
+## Нативный редактор
+
+Приложение само объявляет поддержку редактора. UI Kit выбирает его автоматически,
+не отправляя неподдержанный запрос старому приложению. Повторно открывать редактор
+через onFocus или напрямую из обработчика поля не нужно.
+
+В нативное окно передаются value, label, description, placeholder, multiline,
+тип клавиатуры и maxLength. Закрытие кнопкой завершения возвращает текст. Уход из
+сервиса отменяет незавершённый ответ. Одновременно может быть открыт один редактор.
+Смена темы не сбрасывает введённый текст. Токены пользователя в поле не передаются.
+
+Мобильный предпросмотр и старые приложения используют резервный редактор с
+обработкой visualViewport. В веб-кабинете ввод остаётся обычным, прямо в поле.
+
+Для основного действия в мобильной форме используйте `<s24-button rounded block>Сохранить</s24-button>`. `block` заполняет ширину родителя; без него кнопка остаётся по содержимому. В Storybook мобильные примеры кнопок показывают этот режим по умолчанию.

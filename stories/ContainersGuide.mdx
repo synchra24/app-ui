@@ -1,0 +1,53 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Документация/Контейнеры и отступы" />
+
+## Screen, Well, Space и CircleButton
+
+`Screen` — корень полноэкранного интерфейса; `Well` — базовая плашка без заголовка;
+`Island` — плашка с заголовком, описанием и слотами действий. `Space` задаёт отступы
+с четырёх сторон, `Stack` — промежутки между элементами. `CircleButton` — кнопка с
+иконкой: круглая в мобильном приложении, квадратная со скруглениями в вебе.
+
+```html
+<s24-screen padding="standard">
+  <s24-stack>
+    <s24-space row center-y space-between>
+      <s24-text variant="page">Подготовка смены</s24-text>
+      <s24-circle-button icon="add" label="Добавить"></s24-circle-button>
+    </s24-space>
+    <s24-well>
+      <s24-text variant="title">Производственный участок</s24-text>
+      <s24-space top="md" type="outer">
+        <s24-switch checked>Уведомлять диспетчера</s24-switch>
+      </s24-space>
+    </s24-well>
+  </s24-stack>
+</s24-screen>
+```
+
+Для Screen на самостоятельной странице или в CSS сервиса задайте
+`body { margin: 0; padding: 0; }`. Screen имеет минимальную высоту `100dvh`:
+внутри iframe/виджета это его собственный экран. Он не изменяет фон родительского
+кабинета. По умолчанию отступов нет; `padding="standard"` включает отступы платформы,
+`tone="surface"` выбирает фон плашек вместо основного серого фона.
+
+У Well есть `no-padding`, `row`, `center-y`, `space-between`, `dark` и `radius`:
+`small`, `medium`, `large`, `rounded`, `noBorderTopMedium`, `noBorderBottomMedium`.
+Базовый мобильный Well сохраняет отступы 16×12, минимальную высоту 50 и радиус 24
+с адаптацией приложения; веб-версия использует отступы и радиус карточек кабинета.
+Мобильные варианты `white`, `grey`, `grey2`, `grey3`, `grey4`, `light` сохраняют
+совместимость разметки: в актуальной теме их прежние тени сведены к одной рамке.
+
+Space принимает `top`, `bottom`, `left`, `right`: `xxxxs=1`, `xxxs=2`, `xxs=4`,
+`xs=6`, `s=12`, `md=16`, `xmd=20`, `lg=24`, `xlg=32`, `xxlg=42`, либо числа этой
+шкалы и `0`. По умолчанию это внешние отступы. `type="inner"` (или `padding`)
+включает внутренние; `outer`/`margin` — внешние. В мобильном применяется масштаб
+`scl` приложения, в вебе — CSS-пиксели. Компоновка: `row`, `center-x`, `center-y`,
+`space-between`, `flex="1"`. Не задавайте одновременно собственные margin/padding
+через style и соответствующие атрибуты Space.
+
+У CircleButton размеры `small`, `medium`, `large` (по умолчанию), `label`,
+`disabled`, `loading`, `light-grey`, `type="button|submit|reset"`,
+`variant="primary|secondary|danger"`. В мобильном размеры 26/36/42, в вебе 36/36/44.
+Иконка — содержимое элемента; действие — стандартное событие `click`.

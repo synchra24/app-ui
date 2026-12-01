@@ -1,0 +1,1828 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "README.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "dist/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "S24Button",
+          "customElement": true,
+          "tagName": "s24-button",
+          "description": "Кнопка действия",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вариант действия или типографики"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "description": "Размер компонента текущей платформы"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "type"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подпись поля или доступное имя кнопки с иконкой"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Операция выполняется; повторное нажатие блокируется"
+            },
+            {
+              "name": "block",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Кнопка занимает доступную ширину"
+            },
+            {
+              "name": "rounded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Мобильный Button rounded: радиус 50 с масштабированием приложения"
+            }
+          ],
+          "slots": [],
+          "events": [
+            {
+              "name": "click",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            }
+          ],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Input",
+          "customElement": true,
+          "tagName": "s24-input",
+          "description": "Однострочный ввод",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подпись поля или доступное имя кнопки с иконкой"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текущее значение; также доступно свойством элемента"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Имя значения в FormData"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Обязательное значение для подтверждения формы"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текст ошибки валидации"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подсказка при пустом значении"
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "string"
+              },
+              "description": "Максимальная длина текста"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "type"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Нижняя граница значения или дата/время в стандартном формате"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Верхняя граница значения или дата/время в стандартном формате"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "string"
+              },
+              "description": "Шаг числового значения"
+            },
+            {
+              "name": "grey",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Серый фон предпросмотра нативного TextField"
+            },
+            {
+              "name": "len",
+              "type": {
+                "text": "number"
+              },
+              "description": "Счётчик символов; maxlength задаёт ограничение отдельно"
+            },
+            {
+              "name": "hide-native-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Скрыть подпись только в мобильном предпросмотре"
+            }
+          ],
+          "slots": [],
+          "events": [
+            {
+              "name": "s24-input",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            },
+            {
+              "name": "s24-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            },
+            {
+              "name": "s24-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            }
+          ],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Textarea",
+          "customElement": true,
+          "tagName": "s24-textarea",
+          "description": "Многострочный ввод",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подпись поля или доступное имя кнопки с иконкой"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текущее значение; также доступно свойством элемента"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Имя значения в FormData"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Обязательное значение для подтверждения формы"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текст ошибки валидации"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подсказка при пустом значении"
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "string"
+              },
+              "description": "Максимальная длина текста"
+            },
+            {
+              "name": "grey",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Серый фон предпросмотра нативного TextField"
+            },
+            {
+              "name": "len",
+              "type": {
+                "text": "number"
+              },
+              "description": "Счётчик символов; maxlength задаёт ограничение отдельно"
+            },
+            {
+              "name": "hide-native-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Скрыть подпись только в мобильном предпросмотре"
+            }
+          ],
+          "slots": [],
+          "events": [
+            {
+              "name": "s24-input",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            },
+            {
+              "name": "s24-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            },
+            {
+              "name": "s24-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            }
+          ],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Select",
+          "customElement": true,
+          "tagName": "s24-select",
+          "description": "Выбор значения с поиском",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подпись поля или доступное имя кнопки с иконкой"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текущее значение; также доступно свойством элемента"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Имя значения в FormData"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Обязательное значение для подтверждения формы"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текст ошибки валидации"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подсказка при пустом значении"
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "string"
+              },
+              "description": "Максимальная длина текста"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "description": "dropdown: нативное поле со стрелкой без круглой кнопки"
+            }
+          ],
+          "slots": [
+            {
+              "name": "leading",
+              "description": "Необязательная ведущая иконка или флаг"
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "options",
+              "type": {
+                "text": "SelectOption[]"
+              },
+              "description": "Массив {value,label,description?,disabled?}, задаётся свойством JavaScript."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24Checkbox",
+          "customElement": true,
+          "tagName": "s24-checkbox",
+          "description": "Флажок",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Начальное выбранное состояние"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Обязательное значение для подтверждения формы"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Имя значения в FormData"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текущее значение; также доступно свойством элемента"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            }
+          ],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Radio",
+          "customElement": true,
+          "tagName": "s24-radio",
+          "description": "Один вариант радиогруппы",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Начальное выбранное состояние"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Обязательное значение для подтверждения формы"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Имя значения в FormData"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текущее значение; также доступно свойством элемента"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            }
+          ],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Switch",
+          "customElement": true,
+          "tagName": "s24-switch",
+          "description": "Переключатель",
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Начальное выбранное состояние"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Обязательное значение для подтверждения формы"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Имя значения в FormData"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текущее значение; также доступно свойством элемента"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            }
+          ],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Island",
+          "customElement": true,
+          "tagName": "s24-island",
+          "description": "Остров с содержимым и действиями",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Заголовок блока"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "actions"
+            },
+            {
+              "name": "footer"
+            }
+          ],
+          "events": [],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Stack",
+          "customElement": true,
+          "tagName": "s24-stack",
+          "description": "Строка, колонка и адаптивная сетка",
+          "attributes": [
+            {
+              "name": "direction",
+              "type": {
+                "text": "string"
+              },
+              "description": "Для горизонтального расположения задайте row"
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Число колонок; узкий блок перестраивается в одну колонку"
+            },
+            {
+              "name": "gap",
+              "type": {
+                "text": "string"
+              },
+              "description": "Промежуток между дочерними элементами Stack"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "events": [],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Text",
+          "customElement": true,
+          "tagName": "s24-text",
+          "description": "Текст по типографической роли",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вариант действия или типографики"
+            },
+            {
+              "name": "muted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Вторичный цвет текста"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "events": [],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Divider",
+          "customElement": true,
+          "tagName": "s24-divider",
+          "description": "Разделитель",
+          "attributes": [],
+          "slots": [],
+          "events": [],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Row",
+          "customElement": true,
+          "tagName": "s24-row",
+          "description": "Строка списка",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Заголовок блока"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            },
+            {
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Показать переход к подробностям"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Выделить текущий элемент"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "last",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Убрать нижний разделитель последней строки"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "leading"
+            },
+            {
+              "name": "trailing"
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            }
+          ],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Badge",
+          "customElement": true,
+          "tagName": "s24-badge",
+          "description": "Бейдж состояния",
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "string"
+              },
+              "description": "Цветовой вариант текущей темы"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "events": [],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Empty",
+          "customElement": true,
+          "tagName": "s24-empty",
+          "description": "Пустое состояние",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Заголовок блока"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "events": [],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Tabs",
+          "customElement": true,
+          "tagName": "s24-tabs",
+          "description": "Полоса вкладок",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текущее значение; также доступно свойством элемента"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            }
+          ],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Tab",
+          "customElement": true,
+          "tagName": "s24-tab",
+          "description": "Одна вкладка",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текущее значение; также доступно свойством элемента"
+            },
+            {
+              "name": "panel",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID связанной панели вкладки"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "events": [],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Dialog",
+          "customElement": true,
+          "tagName": "s24-dialog",
+          "description": "Диалог или нижняя панель",
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Заголовок блока"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "open"
+            },
+            {
+              "name": "close-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "close-label"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "footer"
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-close",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Событие всплывает; значение доступно в detail."
+            }
+          ],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Well",
+          "customElement": true,
+          "tagName": "s24-well",
+          "description": "Плашка Well из приложения: фон, рамка, скругления и компоновка",
+          "attributes": [
+            {
+              "name": "dark",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "dark"
+            },
+            {
+              "name": "white",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "white"
+            },
+            {
+              "name": "grey",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "grey"
+            },
+            {
+              "name": "grey2",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "grey2"
+            },
+            {
+              "name": "grey3",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "grey3"
+            },
+            {
+              "name": "grey4",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "grey4"
+            },
+            {
+              "name": "light",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "light"
+            },
+            {
+              "name": "no-padding",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Убрать внутренние отступы плашки"
+            },
+            {
+              "name": "row",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Расположить содержимое горизонтально"
+            },
+            {
+              "name": "center-y",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Выровнять элементы по поперечной оси"
+            },
+            {
+              "name": "space-between",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Распределить элементы по основной оси"
+            },
+            {
+              "name": "radius",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вариант скругления текущей платформы"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Содержимое"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24Space",
+          "customElement": true,
+          "tagName": "s24-space",
+          "description": "Внутренние и внешние отступы по шкале Space, компоновка и flex",
+          "attributes": [
+            {
+              "name": "top",
+              "type": {
+                "text": "string"
+              },
+              "description": "Отступ сверху по шкале Space"
+            },
+            {
+              "name": "bottom",
+              "type": {
+                "text": "string"
+              },
+              "description": "Отступ снизу по шкале Space"
+            },
+            {
+              "name": "left",
+              "type": {
+                "text": "string"
+              },
+              "description": "Отступ слева по шкале Space"
+            },
+            {
+              "name": "right",
+              "type": {
+                "text": "string"
+              },
+              "description": "Отступ справа по шкале Space"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "type"
+            },
+            {
+              "name": "row",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Расположить содержимое горизонтально"
+            },
+            {
+              "name": "center-x",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Выровнять элементы по основной оси"
+            },
+            {
+              "name": "center-y",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Выровнять элементы по поперечной оси"
+            },
+            {
+              "name": "space-between",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Распределить элементы по основной оси"
+            },
+            {
+              "name": "flex",
+              "type": {
+                "text": "string"
+              },
+              "description": "Доля доступного пространства во flex-контейнере"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Содержимое"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24Screen",
+          "customElement": true,
+          "tagName": "s24-screen",
+          "description": "Полноэкранный фон сервиса в текущей теме",
+          "attributes": [
+            {
+              "name": "padding",
+              "type": {
+                "text": "string"
+              },
+              "description": "Внутренний отступ Screen: standard или none"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "string"
+              },
+              "description": "Цветовой вариант текущей темы"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Содержимое"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24CircleButton",
+          "customElement": true,
+          "tagName": "s24-circle-button",
+          "description": "CircleButton: круглая мобильная кнопка с иконкой, квадратная мини-кнопка в вебе",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вариант действия или типографики"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "description": "Размер компонента текущей платформы"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подпись поля или доступное имя кнопки с иконкой"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Операция выполняется; повторное нажатие блокируется"
+            },
+            {
+              "name": "light-grey",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Фон CircleButton как у вторичной поверхности"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "type"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "Имя Google Material Symbols Rounded 300, например add"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Иконка SVG или содержимое"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24DatePicker",
+          "customElement": true,
+          "tagName": "s24-date-picker",
+          "description": "Выбор даты: календарь веб-кабинета или штатный мобильный picker",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текущее значение; также доступно свойством элемента"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подпись поля или доступное имя кнопки с иконкой"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Имя значения в FormData"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Обязательное значение для подтверждения формы"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текст ошибки валидации"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подсказка при пустом значении"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Нижняя граница значения или дата/время в стандартном формате"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Верхняя граница значения или дата/время в стандартном формате"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "Локаль отображения даты или числа, например ru-RU"
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Подтверждённое изменение; detail.value — число у slider, строка у picker"
+            },
+            {
+              "name": "s24-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Ошибка нативного picker; detail.message"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24TimePicker",
+          "customElement": true,
+          "tagName": "s24-time-picker",
+          "description": "Выбор времени: колонки часов и минут или штатный мобильный picker",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текущее значение; также доступно свойством элемента"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подпись поля или доступное имя кнопки с иконкой"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Имя значения в FormData"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Обязательное значение для подтверждения формы"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текст ошибки валидации"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подсказка при пустом значении"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Нижняя граница значения или дата/время в стандартном формате"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Верхняя граница значения или дата/время в стандартном формате"
+            },
+            {
+              "name": "minute-step",
+              "type": {
+                "text": "string"
+              },
+              "description": "Шаг минут от 1 до 60"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "Локаль отображения даты или числа, например ru-RU"
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Подтверждённое изменение; detail.value — число у slider, строка у picker"
+            },
+            {
+              "name": "s24-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Ошибка нативного picker; detail.message"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24Slider",
+          "customElement": true,
+          "tagName": "s24-slider",
+          "description": "Слайдер значения с оформлением своей платформы",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текущее значение; также доступно свойством элемента"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Нижняя граница значения или дата/время в стандартном формате"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Верхняя граница значения или дата/время в стандартном формате"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "string"
+              },
+              "description": "Шаг числового значения"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подпись поля или доступное имя кнопки с иконкой"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Имя значения в FormData"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Отключить действие или изменение поля"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Вторичное пояснение"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текст ошибки валидации"
+            },
+            {
+              "name": "suffix",
+              "type": {
+                "text": "string"
+              },
+              "description": "Суффикс отображаемого числа, например %"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "Локаль отображения даты или числа, например ru-RU"
+            },
+            {
+              "name": "hide-value",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Подписи шкалы и видимость значения"
+            },
+            {
+              "name": "start-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подписи шкалы и видимость значения"
+            },
+            {
+              "name": "middle-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подписи шкалы и видимость значения"
+            },
+            {
+              "name": "end-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Подписи шкалы и видимость значения"
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Подтверждённое изменение; detail.value — число у slider, строка у picker"
+            },
+            {
+              "name": "s24-input",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Текущее числовое значение"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "valueAsNumber",
+              "type": {
+                "text": "number"
+              },
+              "description": "Числовое значение ползунка: чтение и запись"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24Icon",
+          "customElement": true,
+          "tagName": "s24-icon",
+          "description": "Google Material Symbols Rounded 300, те же SVG, что в MsIcon мобильного приложения",
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Имя Google Icons: add, calendar_month, msCalendarMonth"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Размер самостоятельной иконки в px; CircleButton задаёт свой масштаб"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Доступное имя; без label иконка декоративная"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "Необязательный CSS-цвет"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Содержимое"
+            }
+          ],
+          "events": [],
+          "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Typography",
+          "customElement": true,
+          "tagName": "s24-typography",
+          "description": "Typography Synchra24: шрифты и размеры текущей платформы",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "description": "caption|footnote|callout|body|title3|title2|title1|largeTitle"
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Текст вместо содержимого слота"
+            },
+            {
+              "name": "bold",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "bold"
+            },
+            {
+              "name": "medium",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "medium"
+            },
+            {
+              "name": "thin",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "thin"
+            },
+            {
+              "name": "black",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "black"
+            },
+            {
+              "name": "italic",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "italic"
+            },
+            {
+              "name": "title",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "title"
+            },
+            {
+              "name": "inversion",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "inversion"
+            },
+            {
+              "name": "grey",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "grey"
+            },
+            {
+              "name": "green",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "green"
+            },
+            {
+              "name": "blue",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "blue"
+            },
+            {
+              "name": "red",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "red"
+            },
+            {
+              "name": "list-item",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "list-item"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "string"
+              },
+              "description": "left|right|center"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "Необязательный CSS-цвет"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Содержимое"
+            }
+          ],
+          "events": [],
+          "members": []
+        }
+      ]
+    }
+  ]
+}
