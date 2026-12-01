@@ -4,7 +4,7 @@ addons.setConfig({
   theme: create({
     base: "dark",
     brandTitle: "Synchra App UI",
-    brandUrl: "/",
+    brandUrl: "./",
     colorPrimary: "#ffbf3f",
     colorSecondary: "#ffbf3f",
   }),
