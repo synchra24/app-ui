@@ -4,7 +4,7 @@
 Synchra24 и самостоятельных веб-приложений. Общий API, отдельные оформление и
 поведение для веб-кабинета и мобильного приложения. Светлая и тёмная темы,
 система островов, формы, поиск, вкладки, состояния и нативный редактор текста.
-Всего 26 компонентов, включая Screen, Well, Space, CircleButton, выбор даты/времени и Slider.
+Всего 34 компонента, включая Screen, Well, Space, CircleButton, выбор даты/времени и Slider.
 
 [Открыть Storybook](https://synchra24.github.io/app-ui/) · [Исходники на GitHub](https://github.com/synchra24/app-ui)
 
@@ -60,7 +60,7 @@ npm install @synchra24/app-ui
 
 [Пакет на npm](https://www.npmjs.com/package/@synchra24/app-ui).
 Для установки подготовленного архива вместо реестра:
-`npm install ./synchra24-app-ui-0.1.0.tgz`.
+`npm install ./synchra24-app-ui-0.2.0.tgz`.
 
 Без SDK можно передать тему и платформу явно:
 
@@ -106,3 +106,17 @@ Google Icons document all text roles and the native Material Symbols catalog.
 See docs/API.md for exact mobile metrics and the host's layout scaling contract.
 
 Mobile selects use the app selection sheet when `nativeSelect: 1` is available: search, wheel and Apply. Dismissal keeps the value. Web, Storybook and older hosts retain the searchable browser picker. See [API](docs/API.md#native-selection-sheet) for limits.
+
+### Виджеты и крупные табы
+
+`<s24-employees>` открывает штатный выбор сотрудников, `<s24-photos>` — добавление
+фотографий с превью, `<s24-files>` — вложения, `<s24-voice-recorder>` — запись голоса.
+Сотрудники задаются идентификаторами профилей компании. На мобильном и в вебе
+используются соответствующие платформе окна и стили. Для крупных вкладок на всю
+ширину задайте `<s24-tabs variant="segmented">`.
+
+Контракты, ограничения, поддержка хоста и автономная загрузка описаны в
+[справочнике компонентов](./docs/API.md#сотрудники-и-вложения). В локальном Storybook
+примеры находятся в «Виджеты / Сотрудники и вложения» и «Навигация / Вкладки».
+
+Дополнительно доступны `s24-info` (нативная информационная шторка / веб-диалог), `s24-progress` и `s24-text-editor` (штатный мобильный редактор / веб-панель форматирования). Контракты, ограничения нативного хоста и примеры приведены в [API](docs/API.md). Новые сценарии можно проверить в локальном Storybook, разделы «Информация и прогресс», «Формы / TextEditor» и «Виджеты».

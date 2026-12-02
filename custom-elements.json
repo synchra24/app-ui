@@ -1821,6 +1821,429 @@
           ],
           "events": [],
           "members": []
+        },
+        {
+          "kind": "class",
+          "name": "S24Employees",
+          "customElement": true,
+          "tagName": "s24-employees",
+          "description": "Выбор сотрудников в штатной шторке приложения или веб-окне",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Выбор сотрудников в штатной шторке приложения или веб-окне"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Выбор сотрудников в штатной шторке приложения или веб-окне"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Выбор сотрудников в штатной шторке приложения или веб-окне"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Выбор сотрудников в штатной шторке приложения или веб-окне"
+            },
+            {
+              "name": "max-size",
+              "type": {
+                "text": "string"
+              },
+              "description": "Выбор сотрудников в штатной шторке приложения или веб-окне"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Выбор сотрудников в штатной шторке приложения или веб-окне"
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "description": "Новое значение в detail.value"
+            },
+            {
+              "name": "s24-busy",
+              "description": "Состояние действия в detail.busy"
+            },
+            {
+              "name": "s24-error",
+              "description": "Сообщение об ошибке в detail.message"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24Photos",
+          "customElement": true,
+          "tagName": "s24-photos",
+          "description": "Добавление фотографий с превью и удалением",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Добавление фотографий с превью и удалением"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Добавление фотографий с превью и удалением"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Добавление фотографий с превью и удалением"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Добавление фотографий с превью и удалением"
+            },
+            {
+              "name": "max-size",
+              "type": {
+                "text": "string"
+              },
+              "description": "Добавление фотографий с превью и удалением"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Добавление фотографий с превью и удалением"
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "description": "Новое значение в detail.value"
+            },
+            {
+              "name": "s24-busy",
+              "description": "Состояние действия в detail.busy"
+            },
+            {
+              "name": "s24-error",
+              "description": "Сообщение об ошибке в detail.message"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24Files",
+          "customElement": true,
+          "tagName": "s24-files",
+          "description": "Выбор файлов с лимитами размера и количества",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Выбор файлов с лимитами размера и количества"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Выбор файлов с лимитами размера и количества"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Выбор файлов с лимитами размера и количества"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Выбор файлов с лимитами размера и количества"
+            },
+            {
+              "name": "max-size",
+              "type": {
+                "text": "string"
+              },
+              "description": "Выбор файлов с лимитами размера и количества"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Выбор файлов с лимитами размера и количества"
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "description": "Новое значение в detail.value"
+            },
+            {
+              "name": "s24-busy",
+              "description": "Состояние действия в detail.busy"
+            },
+            {
+              "name": "s24-error",
+              "description": "Сообщение об ошибке в detail.message"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24VoiceRecorder",
+          "customElement": true,
+          "tagName": "s24-voice-recorder",
+          "description": "Запись голосового сообщения с прослушиванием",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Запись голосового сообщения с прослушиванием"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Запись голосового сообщения с прослушиванием"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Запись голосового сообщения с прослушиванием"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Запись голосового сообщения с прослушиванием"
+            },
+            {
+              "name": "max-size",
+              "type": {
+                "text": "string"
+              },
+              "description": "Запись голосового сообщения с прослушиванием"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Запись голосового сообщения с прослушиванием"
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-change",
+              "description": "Новое значение в detail.value"
+            },
+            {
+              "name": "s24-busy",
+              "description": "Состояние действия в detail.busy"
+            },
+            {
+              "name": "s24-error",
+              "description": "Сообщение об ошибке в detail.message"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "S24Search",
+          "customElement": true,
+          "tagName": "s24-search",
+          "description": "Поле поиска SearchFlex на мобильном и SearchField в вебе, с очисткой и клавишей поиска",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "small",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-input",
+              "description": "Ввод и очистка: detail.value"
+            },
+            {
+              "name": "s24-change",
+              "description": "Изменение: detail.value"
+            },
+            {
+              "name": "s24-submit",
+              "description": "Подтверждение поиска: detail.value"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "s24-info",
+          "tagName": "s24-info",
+          "customElement": true,
+          "description": "Информация: штатная нативная шторка на телефоне, диалог в вебе.",
+          "attributes": [
+            {
+              "name": "heading"
+            },
+            {
+              "name": "description"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "disabled"
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-close"
+            },
+            {
+              "name": "s24-error"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "s24-progress",
+          "tagName": "s24-progress",
+          "customElement": true,
+          "description": "Полоса прогресса с геометрией выбранной платформы.",
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "max"
+            },
+            {
+              "name": "state"
+            },
+            {
+              "name": "steps"
+            },
+            {
+              "name": "height"
+            },
+            {
+              "name": "color"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "s24-text-editor",
+          "tagName": "s24-text-editor",
+          "customElement": true,
+          "description": "Редактор HTML: нативный TextEditor на телефоне и панель форматирования в вебе.",
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "placeholder"
+            },
+            {
+              "name": "readonly"
+            },
+            {
+              "name": "disabled"
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-input"
+            },
+            {
+              "name": "s24-change"
+            },
+            {
+              "name": "s24-error"
+            }
+          ]
         }
       ]
     }

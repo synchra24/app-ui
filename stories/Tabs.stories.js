@@ -60,3 +60,18 @@ export const Overflow = {
       ></s24-stack
     >`,
 };
+
+export const Segmented = {
+  name: "Большие сегменты",
+  render: () => html`<s24-tabs variant="segmented" value="overview" aria-label="Раздел сервиса"><s24-tab value="overview">Обзор</s24-tab><s24-tab value="history">История</s24-tab></s24-tabs>`,
+};
+
+export const SegmentedWithIcons = {
+  name: "Сегменты с иконками и счётчиком",
+  render: () => html`<s24-tabs variant="segmented" value="fill" aria-label="Этап"><s24-tab value="fill"><s24-icon name="calendar_month" size="18"></s24-icon> Заполнение</s24-tab><s24-tab value="approve" count="8"><s24-icon name="group" size="18"></s24-icon> Согласование</s24-tab></s24-tabs>`,
+};
+
+export const SegmentedNative = {
+  name: "Нативный переключатель с количеством",
+  render: () => html`<s24-stack gap="small"><s24-tabs variant="segmented" value="first" aria-label="Разделы"><s24-tab value="first" count="5">Активные</s24-tab><s24-tab value="second" count="12">Завершённые</s24-tab></s24-tabs><s24-search placeholder="Поиск…" aria-label="Поиск"></s24-search></s24-stack>`,
+};

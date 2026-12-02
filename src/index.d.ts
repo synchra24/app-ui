@@ -21,6 +21,7 @@ export interface SDK {
     inputEditor?: number;
     nativePickers?: number;
     nativeSelect?: number;
+    serviceWidgets?: number;
   };
   selectOption?(options: {
     value?: string;
@@ -41,7 +42,7 @@ export interface SDK {
     time?: string;
   }): Promise<{ time?: string; cancelled?: boolean; supported?: boolean }>;
   editText?(
-    options: Record<string, unknown>,
+    options: Record<string, unknown>
   ): Promise<
     | { supported: false }
     | { supported: true; cancelled?: boolean; value: string }
@@ -110,13 +111,14 @@ export interface DialogElement extends HTMLElement {
 export function defineComponents(registry?: CustomElementRegistry): void;
 export function connect(
   root: HTMLElement,
-  options?: { sdk?: SDK; runtime?: Runtime; theme?: Theme | null },
+  options?: { sdk?: SDK; runtime?: Runtime; theme?: Theme | null }
 ): () => void;
 export const geometry: Record<Runtime, Record<string, string>>;
 declare global {
   interface HTMLElementTagNameMap {
     "s24-button": ButtonElement;
     "s24-circle-button": CircleButtonElement;
+    "s24-search": ValueElement;
     "s24-input": ValueElement;
     "s24-textarea": ValueElement;
     "s24-checkbox": ChoiceElement;
@@ -142,4 +144,118 @@ declare global {
     "s24-divider": HTMLElement;
     "s24-empty": HTMLElement;
   }
+}
+
+/** Employee IDs are company profile IDs, never account user IDs. */
+export interface EmployeeItem {
+  profile_id: number;
+  name: string;
+  position?: string;
+  avatar?: string;
+}
+export interface AttachmentItem {
+  id?: string;
+  file?: string;
+  bucket?: string;
+  name: string;
+  type?: string;
+  size?: number;
+  /** Preview data URL, or a safe URL provided by the integration. Do not persist preview data. */
+  preview?: string;
+  url?: string;
+  localFile?: File;
+  duration_ms?: number;
+  bars?: number[];
+}
+export interface WidgetResult {
+  supported: boolean;
+  cancelled?: boolean;
+  items?: AttachmentItem[];
+}
+export interface SDK {
+  selectEmployees?(options?: {
+    profile_ids?: number[];
+    all_users?: boolean;
+    max_selected?: number;
+  }): Promise<{
+    supported?: boolean;
+    cancelled?: boolean;
+    profile_ids?: number[];
+    employees?: EmployeeItem[];
+  }>;
+  selectEmployeeProfiles?(options?: {
+    profile_ids?: number[];
+    all_users?: boolean;
+  }): Promise<{
+    supported?: boolean;
+    cancelled?: boolean;
+    profile_ids?: number[];
+  }>;
+  capturePhoto?(options?: {
+    max_files?: number;
+    max_size?: number;
+  }): Promise<WidgetResult>;
+  attachFiles?(options?: {
+    max_files?: number;
+    max_size?: number;
+  }): Promise<WidgetResult>;
+  showInfo?(options: {
+    title?: string;
+    description: string;
+  }): Promise<{ supported: boolean }>;
+  editRichText?(options: {
+    value: string;
+    label?: string;
+    placeholder?: string;
+  }): Promise<{ supported: boolean; cancelled?: boolean; value?: string }>;
+  startVoiceRecording?(options: {
+    session_id: string;
+    max_duration?: number;
+  }): Promise<{ supported: boolean; started?: boolean }>;
+  stopVoiceRecording?(options: { session_id: string }): Promise<WidgetResult>;
+  cancelVoiceRecording?(options: { session_id: string }): Promise<WidgetResult>;
+  recordVoice?(options?: { max_duration?: number }): Promise<WidgetResult>;
+}
+export interface EmployeesElement extends HTMLElement {
+  value: number[];
+  employees: EmployeeItem[];
+  disabled: boolean;
+  open(): Promise<void>;
+}
+export interface AttachmentsElement extends HTMLElement {
+  value: AttachmentItem[];
+  disabled: boolean;
+  /** Browser/standalone upload adapter. Without it, s24-change contains localFile. */
+  upload?: (file: File) => Promise<AttachmentItem>;
+  add(): Promise<void>;
+}
+export interface VoiceRecorderElement extends HTMLElement {
+  value: AttachmentItem | null;
+  disabled: boolean;
+  upload?: (file: File) => Promise<AttachmentItem>;
+  record(): Promise<void>;
+  stop(): Promise<void>;
+  cancel(): Promise<void>;
+}
+declare global {
+  interface HTMLElementTagNameMap {
+    "s24-info": InfoElement;
+    "s24-progress": ProgressElement;
+    "s24-text-editor": TextEditorElement;
+    "s24-employees": EmployeesElement;
+    "s24-photos": AttachmentsElement;
+    "s24-files": AttachmentsElement;
+    "s24-voice-recorder": VoiceRecorderElement;
+  }
+}
+
+export interface InfoElement extends HTMLElement {
+  open(): Promise<void>;
+}
+export interface ProgressElement extends HTMLElement {
+  value: number;
+}
+export interface TextEditorElement extends HTMLElement {
+  value: string;
+  open(): Promise<void>;
 }

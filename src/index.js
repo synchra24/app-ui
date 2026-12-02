@@ -1,10 +1,15 @@
+import { editorComponents } from "./editor-component.js";
+import { feedbackComponents } from "./feedback-components.js";
 import { geometry, mobilePalettes, typography } from "./platform-tokens.js";
 import { styles } from "./styles.js";
 import { mobileStyles, mobileExtras } from "./mobile-styles.js";
 import { fontFaces } from "./fonts.js";
 import { nativeEmptySVG } from "./native-empty.js";
+import { searchStyles } from "./search-styles.js";
+import { segmentedStyles } from "./segmented-styles.js";
+import { widgetComponents } from "./widget-components.js";
 
-export const version = "0.1.0";
+export const version = "0.2.0";
 export { geometry, typography };
 import {
   coreIcon,
@@ -196,6 +201,7 @@ export function connect(
     set("selectPadding", mobile ? "0 12px" : "0 20px 0 22px");
     set("fieldText", !mobile && active === "light" ? (next?.tokens?.["--text"] ?? "#111418") : colors.text);
     set("selectShadow", active === "dark" ? "0 24px 70px rgba(0,0,0,.44)" : "0 14px 38px rgba(17,24,39,.12)");
+    set("segmentBg", active === "dark" ? "rgba(255,255,255,.035)" : "rgba(0,0,0,.035)");
     set("searchBg", active === "dark" ? "#171c22" : colors.inputGrey);
     set("searchBorder", active === "dark" ? "#373f49" : "#c8d0d8");
     set("searchFocusBorder", active === "dark" ? "#515d6b" : "#c8d0d8");
@@ -317,9 +323,11 @@ export function connect(
     root.dataset.s24Runtime = activeRuntime;
     root.dataset.s24Theme = active;
     if (root[contextKey]) root[contextKey].runtime = activeRuntime;
-    root
-      .querySelectorAll("*")
-      .forEach((element) => element._applyPlatform?.(activeRuntime));
+    const apply = (parent) => parent.querySelectorAll("*").forEach(element => {
+      element._applyPlatform?.(activeRuntime);
+      if (element.shadowRoot) apply(element.shadowRoot);
+    });
+    apply(root);
     root
       .querySelectorAll("s24-input,s24-textarea,s24-text,s24-typography")
       .forEach((field) => field.sync?.());
@@ -384,7 +392,8 @@ export function defineComponents(registry = globalThis.customElements) {
     _applyPlatform(runtime) {
       this._runtime = runtime;
       const style = this.shadowRoot.querySelector("style[data-s24-platform]");
-      const value = runtime === "mobile" ? mobileStyles + mobileExtras : "";
+      const value = (runtime === "mobile" ? mobileStyles + mobileExtras : "") + segmentedStyles + searchStyles;
+      this.toggleAttribute("data-segment-mobile", runtime === "mobile");
       if (style.textContent !== value) style.textContent = value;
     }
     text(selector, value) {
@@ -571,6 +580,37 @@ export function defineComponents(registry = globalThis.customElements) {
     }
     focus(options) {
       this.control?.focus(options);
+    }
+  }
+  class Search extends FormControl {
+    static observedAttributes = [...FormControl.observedAttributes, "small", "maxlength"];
+    constructor() {
+      super(`<div class="field"><span class="label"></span><div class="search-field" part="field"><s24-icon class="search-leading" name="search" size="18" aria-hidden="true"></s24-icon><input type="search" enterkeyhint="search" part="input"><button class="search-action" type="button" aria-label="Очистить поиск"><s24-icon name="close" size="26" aria-hidden="true"></s24-icon></button></div><small class="hint"></small><small class="error"></small></div>`);
+      this.control = this.shadowRoot.querySelector('input');
+      this.action = this.shadowRoot.querySelector('.search-action');
+      this.control.addEventListener('input', () => {
+        this._value = this.control.value; this.sync(); this.event('s24-input', {value:this.value});
+      });
+      this.control.addEventListener('change', () => this.event('s24-change',{value:this.value}));
+      this.control.addEventListener('keydown', e => {if(e.key === 'Enter') {e.preventDefault();this.event('s24-submit',{value:this.value});}});
+      this.action.addEventListener('click', () => {
+        if(this.disabled)return;
+        if(this.value){this.value='';this.event('s24-input',{value:''});this.event('s24-change',{value:''});}
+        this.control.focus();
+      });
+    }
+    _applyPlatform(runtime) { super._applyPlatform(runtime); this.sync(); }
+    sync() {
+      if(!this.control)return;
+      this.labels(); this.control.value = this.value; this.control.disabled = this.disabled;
+      this.control.placeholder=this.getAttribute('placeholder')||'Поиск…';
+      this.control.setAttribute('aria-label',this.getAttribute('label')||this.getAttribute('aria-label')||this.control.placeholder);
+      this.control.setAttribute('aria-invalid',String(!!this.getAttribute('error')));
+      const max=this.getAttribute('maxlength');if(max!==null)this.control.setAttribute('maxlength',max);else this.control.removeAttribute('maxlength');
+      this.action.disabled=this.disabled;this.action.dataset.empty=String(!this.value);
+      this.action.setAttribute('aria-label',this.value?'Очистить поиск':'Поиск');
+      this.action.querySelector('s24-icon').setAttribute('name',this.value?'close':'search');
+      this.setForm(this.value);
     }
   }
   // The picker remains inside the service's document and owns no application data.
@@ -1824,14 +1864,25 @@ export function defineComponents(registry = globalThis.customElements) {
     }
   }
   class Tab extends Component {
+    static observedAttributes = ["count"];
+    _applyPlatform(runtime) { super._applyPlatform(runtime); this.sync(); }
+    connectedCallback() { this.sync(); }
+    attributeChangedCallback() { this.sync(); }
+    sync() {
+      const badge = this.shadowRoot.querySelector('.tab-count');
+      if (!badge) return;
+      const count = this.getAttribute('count');
+      badge.hidden = count === null || count === '';
+      badge.textContent = this._runtime === 'mobile' ? `(${count})` : count || '';
+    }
     constructor() {
       super(
-        '<style>.tab-inner{display:contents}:host{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--s24-border);border-radius:var(--s24-tab-radius);padding:var(--s24-tab-padding);color:var(--s24-muted);font-size:var(--s24-control-size);white-space:nowrap;flex-shrink:0;cursor:pointer}:host([aria-selected=true]){background:var(--s24-active-bg);border-color:var(--s24-accent);color:var(--s24-active-text)}:host(:focus-visible){outline:2px solid var(--s24-accent);outline-offset:2px}:host([disabled]){opacity:.45;cursor:not-allowed}</style><span class="tab-inner"><slot></slot></span>',
+        '<style>.tab-inner{display:contents}:host{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--s24-border);border-radius:var(--s24-tab-radius);padding:var(--s24-tab-padding);color:var(--s24-muted);font-size:var(--s24-control-size);white-space:nowrap;flex-shrink:0;cursor:pointer}:host([aria-selected=true]){background:var(--s24-active-bg);border-color:var(--s24-accent);color:var(--s24-active-text)}:host(:focus-visible){outline:2px solid var(--s24-accent);outline-offset:2px}:host([disabled]){opacity:.45;cursor:not-allowed}</style><span class="tab-inner"><slot></slot><span class="tab-count" hidden></span></span>',
       );
     }
   }
   class Tabs extends Component {
-    static observedAttributes = ["value"];
+    static observedAttributes = ["value", "variant"];
     constructor() {
       super(
         "<style>:host{display:flex;min-width:0;max-width:100%;gap:var(--s24-tab-gap);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding:3px 0}:host::-webkit-scrollbar{display:none}</style><slot></slot>",
@@ -1871,6 +1922,7 @@ export function defineComponents(registry = globalThis.customElements) {
             !el.hasAttribute("disabled"),
         ) ?? tabs.find((el) => !el.hasAttribute("disabled"));
       for (const tab of tabs) {
+        tab.toggleAttribute("data-segmented", this.getAttribute("variant") === "segmented");
         tab.setAttribute("role", "tab");
         tab.setAttribute("aria-disabled", String(tab.hasAttribute("disabled")));
         tab.setAttribute("aria-selected", String(tab === selected));
@@ -2213,10 +2265,14 @@ export function defineComponents(registry = globalThis.customElements) {
     }
   }
   const components = {
+    ...widgetComponents({ Component, contextFor, mobile, coreSVG }),
+    ...feedbackComponents({ Component, contextFor, mobile }),
+    ...editorComponents({ Component, contextFor, mobile }),
     "s24-icon": Icon,
     "s24-typography": Typography,
     "s24-button": Button,
     "s24-circle-button": CircleButton,
+    "s24-search": Search,
     "s24-input": Input,
     "s24-textarea": Textarea,
     "s24-checkbox": Choice,
