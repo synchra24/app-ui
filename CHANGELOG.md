@@ -9,3 +9,9 @@
 - Документация, TypeScript/React-типы и примеры Storybook для всех новых сценариев.
 
 Нативные действия требуют обновлённого хоста Synchra24. В автономном проекте передавайте список сотрудников и адаптер загрузки; локальные File не сохраняются автоматически. API существующих компонентов сохранён.
+
+## 0.3.0
+
+- `s24-sheet`: schema v1 for native content sheets with a web dialog fallback.
+- Native form controls, sections, text, dividers, draft reset and fixed safe-area actions.
+- Typed `show/close`, cancellation, validation and Storybook examples. Native host capability `nativeSheet:1` is required.

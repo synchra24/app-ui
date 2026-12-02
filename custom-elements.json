@@ -2244,6 +2244,48 @@
               "name": "s24-error"
             }
           ]
+        },
+        {
+          "kind": "class",
+          "name": "Sheet",
+          "tagName": "s24-sheet",
+          "customElement": true,
+          "description": "Структурированная шторка: настоящие нативные компоненты в мобильном приложении; стандартный диалог в вебе и старых версиях.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "show(definition: SheetDefinition): Promise<SheetResult>; version:1, content, actions и resetValues."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "description": "Закрывает без применения изменений."
+            }
+          ],
+          "events": [
+            {
+              "name": "s24-submit",
+              "type": {
+                "text": "CustomEvent<SheetResult>"
+              },
+              "description": "Применение значений."
+            },
+            {
+              "name": "s24-close",
+              "type": {
+                "text": "CustomEvent<SheetResult>"
+              },
+              "description": "Закрытие или отмена."
+            },
+            {
+              "name": "s24-error",
+              "type": {
+                "text": "CustomEvent<{message:string}>"
+              },
+              "description": "Ошибка моста."
+            }
+          ]
         }
       ]
     }

@@ -7,9 +7,10 @@ import { fontFaces } from "./fonts.js";
 import { nativeEmptySVG } from "./native-empty.js";
 import { searchStyles } from "./search-styles.js";
 import { segmentedStyles } from "./segmented-styles.js";
+import { sheetComponents } from "./sheet-component.js";
 import { widgetComponents } from "./widget-components.js";
 
-export const version = "0.2.0";
+export const version = "0.3.0";
 export { geometry, typography };
 import {
   coreIcon,
@@ -2267,6 +2268,7 @@ export function defineComponents(registry = globalThis.customElements) {
   const components = {
     ...widgetComponents({ Component, contextFor, mobile, coreSVG }),
     ...feedbackComponents({ Component, contextFor, mobile }),
+    ...sheetComponents({ Component, contextFor, mobile }),
     ...editorComponents({ Component, contextFor, mobile }),
     "s24-icon": Icon,
     "s24-typography": Typography,

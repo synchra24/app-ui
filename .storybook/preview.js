@@ -104,6 +104,7 @@ export default {
               "s24-input",
               "s24-change",
               "s24-close",
+              "s24-submit",
               "s24-error",
             ];
             events.forEach((event) => root.addEventListener(event, log));

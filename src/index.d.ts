@@ -1,3 +1,25 @@
+export type SheetValues = Record<string, string | boolean>;
+export type SheetNode =
+    | { type: 'text'; text: string; tone?: 'default' | 'secondary' }
+    | { type: 'divider' }
+    | { type: 'section'; title: string; description?: string; children: SheetNode[] }
+    | { type: 'input'; name: string; label: string; description?: string; placeholder?: string; value?: string; required?: boolean; disabled?: boolean; multiline?: boolean; maxLength?: number }
+    | { type: 'select'; name: string; label: string; description?: string; placeholder?: string; value?: string; required?: boolean; disabled?: boolean; options: { value: string; label: string; disabled?: boolean }[] }
+    | { type: 'toggle'; name: string; label: string; description?: string; value?: boolean; disabled?: boolean };
+export interface SheetDefinition {
+    version: 1;
+    title: string;
+    description?: string;
+    content: SheetNode[];
+    actions: { id: string; label: string; kind: 'submit' | 'cancel' | 'reset'; primary?: boolean }[];
+    resetValues?: SheetValues;
+}
+export interface SheetResult { supported: boolean; cancelled?: boolean; action?: string; values?: SheetValues; sheet_id?: string }
+export interface SheetElement extends HTMLElement {
+  show(definition: SheetDefinition): Promise<SheetResult>;
+  close(): void;
+}
+
 export const version: string;
 export type Runtime = "web" | "mobile";
 export interface Theme {
@@ -21,8 +43,11 @@ export interface SDK {
     inputEditor?: number;
     nativePickers?: number;
     nativeSelect?: number;
+    nativeSheet?: number;
     serviceWidgets?: number;
   };
+  openSheet?(definition: SheetDefinition, options?: { id?: string }): Promise<SheetResult>;
+  closeSheet?(id: string): Promise<{ supported: boolean; closed?: boolean }>;
   selectOption?(options: {
     value?: string;
     label?: string;
@@ -129,6 +154,7 @@ declare global {
     "s24-time-picker": PickerElement;
     "s24-slider": SliderElement;
     "s24-dialog": DialogElement;
+    "s24-sheet": SheetElement;
     "s24-tabs": TabsElement;
     "s24-tab": HTMLElement;
     "s24-island": HTMLElement;
@@ -173,6 +199,8 @@ export interface WidgetResult {
   items?: AttachmentItem[];
 }
 export interface SDK {
+  setNavigationState?(state: { canGoBack: boolean; title?: string }): Promise<{ supported: boolean }>;
+  onBack?(callback: () => void | Promise<void>): () => void;
   selectEmployees?(options?: {
     profile_ids?: number[];
     all_users?: boolean;

@@ -23,8 +23,8 @@ test('all npm exports and type declarations exist',()=>{
 test('component manifest covers actual definitions and documents events',()=>{
   const manifest=JSON.parse(read('custom-elements.json'));
   const declarations=manifest.modules.flatMap(m=>m.declarations);
-  assert.equal(declarations.length,34);
-  const source=read('src/index.js')+read('src/widget-components.js')+read('src/feedback-components.js')+read('src/editor-component.js');
+  assert.equal(declarations.length,35);
+  const source=read('src/index.js')+read('src/widget-components.js')+read('src/feedback-components.js')+read('src/editor-component.js')+read('src/sheet-component.js');
   for(const declaration of declarations){assert.ok(source.includes(`"${declaration.tagName}"`)||source.includes(`'${declaration.tagName}'`),declaration.tagName);assert.ok(declaration.description);}
   assert.ok(declarations.find(d=>d.tagName==='s24-input').events.some(e=>e.name==='s24-change'));
 });

@@ -16,6 +16,7 @@ import type {
   ValueElement,
   ChoiceElement,
   DialogElement,
+  SheetElement,
   TabsElement,
   ButtonElement,
   PickerElement,
@@ -231,6 +232,7 @@ declare module "react" {
         count?: string | number;
         disabled?: boolean;
       };
+      "s24-sheet": Props<SheetElement>;
       "s24-dialog": Props<DialogElement> & {
         heading?: string;
         description?: string;
