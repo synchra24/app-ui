@@ -9,7 +9,7 @@ export const geometry = {
     "fieldRadius": "16px",
     "itemRadius": "12px",
     "islandRadius": "24px",
-    "panelRadius": "32px",
+    "panelRadius": "16px",
     "islandPadding": "20px",
     "gutter": "20px",
     "gap": "16px",
@@ -36,8 +36,8 @@ export const geometry = {
     "controlSize": "14px",
     "labelSize": "14px",
     "captionSize": "12px",
-    "titleSize": "20px",
-    "pageSize": "32px",
+    "titleSize": "18px",
+    "pageSize": "26px",
     "buttonWeight": "500",
     "tabRadius": "12px",
     "tabPadding": "10px 16px",
@@ -46,18 +46,18 @@ export const geometry = {
     "choiceRadius": "8px",
     "radioInset": "5px",
     "fieldPadding": "0 14px",
-    "buttonPadding": "15px 16px",
-    "switchWidth": "36px",
-    "switchHeight": "22px",
-    "switchThumb": "16px",
+    "buttonPadding": "13px 16px",
+    "switchWidth": "48px",
+    "switchHeight": "28px",
+    "switchThumb": "20px",
     "switchOffset": "3px",
     "textareaRadius": "16px",
     "textareaHeight": "110px",
     "font": "\"S24 Web Body\", \"Google Sans Text\", system-ui, sans-serif",
     "headingFont": "\"S24 Web Heading\", \"Golos Text\", system-ui, sans-serif",
-    "iconRadius": "16px",
-    "dialogPadding": "24px",
-    "switchRadius": "11px",
+    "iconRadius": "10px",
+    "dialogPadding": "12px",
+    "switchRadius": "999px",
     "sliderThumbSize": "24px",
     "circleSmallSize": "36px",
     "circleMediumSize": "36px",
@@ -249,20 +249,20 @@ export const typography = {
       "lineHeight": 24
     },
     "title3": {
-      "fontSize": 20,
+      "fontSize": 18,
       "lineHeight": 26
     },
     "title2": {
-      "fontSize": 24,
+      "fontSize": 20,
       "lineHeight": 31
     },
     "title1": {
-      "fontSize": 32,
-      "lineHeight": 38.4
+      "fontSize": 26,
+      "lineHeight": 32.5
     },
     "largeTitle": {
-      "fontSize": 32,
-      "lineHeight": 40
+      "fontSize": 20,
+      "lineHeight": 25
     }
   },
   "mobile": {

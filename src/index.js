@@ -2,6 +2,7 @@ import { editorComponents } from "./editor-component.js";
 import { feedbackComponents } from "./feedback-components.js";
 import { geometry, mobilePalettes, typography } from "./platform-tokens.js";
 import { styles } from "./styles.js";
+import webTheme from "./web-theme.json" with { type: "json" };
 import { mobileStyles, mobileExtras } from "./mobile-styles.js";
 import { fontFaces } from "./fonts.js";
 import { nativeEmptySVG } from "./native-empty.js";
@@ -10,7 +11,7 @@ import { segmentedStyles } from "./segmented-styles.js";
 import { sheetComponents } from "./sheet-component.js";
 import { widgetComponents } from "./widget-components.js";
 
-export const version = "0.3.0";
+export const version = "0.3.1";
 export { geometry, typography };
 import {
   coreIcon,
@@ -37,9 +38,7 @@ const roleKeys = {
   text: "text",
   title: "title",
   muted: "elements",
-  fieldBg: "inputGrey",
   border: "border",
-  accent: "controlPrimary",
   error: "error",
   success: "success",
 };
@@ -81,157 +80,75 @@ export function connect(
     currentTheme = next;
     const active = next?.active === "light" ? "light" : "dark";
     const mobile = activeRuntime === "mobile";
-    const fallback = mobile
-      ? mobilePalettes[active]
-      : {
-          primary: active === "dark" ? "#171b20" : "#f5f6f7",
-          secondary: active === "dark" ? "#262c33" : "#fff",
-          text: active === "dark" ? "#f5f3ea" : "#15181c",
-          title: active === "dark" ? "#f5f3ea" : "#15181c",
-          elements: active === "dark" ? "#9ca6b3" : "#626b75",
-          inputGrey: active === "dark" ? "#ffffff0b" : "#e9edf1",
-          border: active === "dark" ? "#ffffff14" : "#1118272b",
-          controlPrimary: active === "dark" ? "#ffbf3f" : "#242930",
-          error: "#e55b66",
-          success: "#36a978",
-        };
-    const colors = { ...fallback, ...next?.current };
+    const web = webTheme[active];
+    const tokens = { ...web.tokens, ...next?.tokens };
+    const colors = { ...(mobile ? mobilePalettes[active] : web.colors), ...next?.current };
+    const accent = mobile ? colors.controlPrimary : tokens["--ui-selection-accent"];
+    const webField = next?.tokens?.["--ui-field-background"] ??
+      next?.current?.inputGrey ?? web.colors.inputGrey;
+    const activeBorder = mobile ? accent : tokens["--ui-tab-active-border"];
     for (const [key, value] of Object.entries(geometry[activeRuntime]))
       set(key, value);
-    set("radioSize", mobile ? geometry.mobile.choiceSize : "18px");
+    set("radioSize", mobile ? geometry.mobile.choiceSize : "20px");
     set("radioInset", mobile ? geometry.mobile.radioInset : "3px");
-    set("dateIconColor", mobile ? colors.elements : (next?.tokens?.["--neo-accent"] ?? colors.controlPrimary));
+    set("dateIconColor", mobile ? colors.elements : tokens["--neo-accent"]);
     for (const [key, role] of Object.entries(roleKeys)) set(key, colors[role]);
+    set("accent", accent);
     set("islandBg", mobile ? colors.greyMiddle : colors.secondary);
     set("islandBorder", mobile ? colors.outline : colors.border);
-    set(
-      "circleBg",
-      mobile
-        ? colors.greyMiddle
-        : (next?.tokens?.["--ui-button-secondary-bg"] ??
-            colors.button ??
-            colors.secondary),
-    );
-    set(
-      "fieldTextSize",
-      !mobile && active === "light" ? "16px" : "var(--s24-control-size)",
-    );
-    set(
-      "pickerSurface",
-      mobile ? colors.primary : colors.button || colors.secondary,
-    );
-    set("sliderThumbBg", mobile ? colors.light : colors.controlPrimary);
-    set("sliderThumbBorder", mobile ? colors.controlPrimary : colors.secondary);
-    set("sliderRest", mobile ? colors.controlPrimary : colors.border);
+    set("circleBg", mobile ? colors.greyMiddle : tokens["--ui-icon-button-bg"] ?? tokens["--ui-button-secondary-bg"]);
+    set("iconBorder", mobile ? colors.outline : tokens["--ui-icon-button-border"] ?? tokens["--ui-button-secondary-border"]);
+    set("fieldTextSize", !mobile && active === "light" ? "16px" : "var(--s24-control-size)");
+    set("pickerSurface", mobile ? colors.primary : tokens["--ui-popover-surface"]);
+    set("sliderThumbBg", mobile ? colors.light : accent);
+    set("sliderThumbBorder", mobile ? accent : colors.secondary);
+    set("sliderRest", mobile ? accent : colors.border);
     set("wellBg", mobile ? colors.greyMiddle : colors.secondary);
     set("wellDarkBg", mobile ? colors.elements : colors.primary);
     set("wellOutline", mobile ? colors.outline : colors.border);
-    set("choiceBorder", mobile ? colors.button : colors.elements);
-    set(
-      "switchBg",
-      mobile
-        ? colors.inputGrey
-        : `color-mix(in srgb, ${colors.elements} 30%, transparent)`,
-    );
-    set(
-      "switchActiveBg",
-      mobile
-        ? colors.controlPrimary
-        : `color-mix(in srgb, ${colors.controlPrimary} 25%, transparent)`,
-    );
-    set("switchThumbColor", mobile ? colors.light : colors.elements);
-    set(
-      "switchActiveThumbColor",
-      mobile ? colors.light : colors.controlPrimary,
-    );
-    set(
-      "overlaySurface",
-      mobile
-        ? colors.primary
-        : (next?.tokens?.["--ui-popover-surface"] ??
-            (active === "dark" ? "#242a32" : "#ffffff")),
-    );
-    set(
-      "primaryBg",
-      mobile
-        ? colors.button
-        : (next?.tokens?.["--ui-button-primary-bg"] ?? colors.controlPrimary),
-    );
-    set(
-      "primaryText",
-      mobile
-        ? colors.buttonText
-        : (next?.tokens?.["--ui-button-primary-text"] ??
-            (active === "dark" ? "#171b20" : "#ffffff")),
-    );
-    set("accentText", mobile || active === "dark" ? "#242424" : "#ffffff");
-    set(
-      "buttonBg",
-      mobile
-        ? colors.button
-        : (next?.tokens?.["--ui-button-secondary-bg"] ??
-            (active === "dark" ? "rgba(255,255,255,.065)" : "#f1f3f5")),
-    );
-    set(
-      "buttonText",
-      mobile
-        ? colors.buttonText
-        : (next?.tokens?.["--ui-button-secondary-text"] ?? colors.text),
-    );
-    set(
-      "controlBorder",
-      mobile
-        ? colors.outline
-        : (next?.tokens?.["--ui-control-border"] ??
-            (active === "dark" ? "#4b535d" : "#c8d0d8")),
-    );
-    set(
-      "buttonBorder",
-      mobile
-        ? colors.outline
-        : (next?.tokens?.["--ui-button-secondary-border"] ?? colors.border),
-    );
-    set(
-      "selectBg",
-      mobile
-        ? colors.inputGrey
-        : active === "dark"
-          ? "rgba(20,24,29,.64)"
-          : colors.inputGrey,
-    );
-    set("selectPadding", mobile ? "0 12px" : "0 20px 0 22px");
-    set("fieldText", !mobile && active === "light" ? (next?.tokens?.["--text"] ?? "#111418") : colors.text);
-    set("selectShadow", active === "dark" ? "0 24px 70px rgba(0,0,0,.44)" : "0 14px 38px rgba(17,24,39,.12)");
+    set("choiceBorder", mobile ? colors.button : tokens["--ui-control-border"]);
+    set("switchBg", mobile ? colors.inputGrey : active === "light"
+      ? colors.border
+      : `color-mix(in srgb, ${colors.elements} 22%, transparent)`);
+    set("switchBorder", mobile ? "transparent" : active === "light"
+      ? tokens["--ui-control-border"]
+      : `color-mix(in srgb, ${colors.elements} 35%, transparent)`);
+    set("switchActiveBg", accent);
+    set("switchThumbColor", mobile ? colors.light : "#f9f9f9");
+    set("switchActiveThumbColor", mobile ? colors.light : "#f9f9f9");
+    set("overlaySurface", mobile ? colors.primary : tokens["--ui-popover-surface"]);
+    set("primaryBg", mobile ? colors.button : tokens["--ui-button-primary-bg"]);
+    set("primaryText", mobile ? colors.buttonText : tokens["--ui-button-primary-text"]);
+    set("accentText", "#242424");
+    set("buttonBg", mobile ? colors.button : tokens["--ui-button-regular-secondary-bg"] ?? tokens["--ui-button-secondary-bg"]);
+    set("buttonRing", mobile ? "none" : tokens["--ui-button-regular-secondary-ring"] ?? "none");
+    set("buttonText", mobile ? colors.buttonText : tokens["--ui-button-secondary-text"]);
+    set("controlBorder", mobile ? colors.outline : tokens["--ui-control-border"]);
+    set("buttonBorder", mobile ? colors.outline : tokens["--ui-button-regular-secondary-border"] ?? tokens["--ui-button-secondary-border"]);
+    set("selectBg", mobile ? colors.inputGrey : webField);
+    set("selectPadding", mobile ? "0 12px" : "0 12px 0 22px");
+    set("timePickerInset", mobile ? "20px" : "12px");
+    set("fieldText", !mobile && active === "light" ? tokens["--ui-field-text"] ?? tokens["--text"] : colors.text);
+    set("selectSurface", !mobile && active === "light" ? colors.button : tokens["--ui-popover-surface"]);
+    set("selectShadow", mobile
+      ? (active === "dark" ? "0 24px 70px rgba(0,0,0,.44)" : "0 14px 38px rgba(17,24,39,.12)")
+      : (active === "dark" ? "0 24px 70px rgba(17,24,39,.22)" : "0 10px 30px rgba(0,0,0,.1)"));
     set("segmentBg", active === "dark" ? "rgba(255,255,255,.035)" : "rgba(0,0,0,.035)");
-    set("searchBg", active === "dark" ? "#171c22" : colors.inputGrey);
-    set("searchBorder", active === "dark" ? "#373f49" : "#c8d0d8");
-    set("searchFocusBorder", active === "dark" ? "#515d6b" : "#c8d0d8");
-    set("optionSelectedBg", active === "dark" ? "rgba(250,192,76,.14)" : "#eef1f4");
-    set("optionSelectedBorder", active === "dark" ? "rgba(250,192,76,.38)" : "#c4ccd4");
-    set("optionSelectedText", active === "dark" ? colors.controlPrimary : "#20252b");
-    set("dangerBg", !mobile && next?.tokens?.["--ui-button-danger-bg"] || (active === "dark" ? "rgba(224,82,82,.12)" : "#fff1f1"));
-    set("dangerText", mobile ? colors.error : (next?.tokens?.["--ui-button-danger-text"] ?? (active === "dark" ? "#f29393" : "#b72e36")));
-    set("dangerBorder", mobile ? colors.error : (next?.tokens?.["--ui-button-danger-border"] ?? (active === "dark" ? "rgba(224,82,82,.4)" : "#e4aeb2")));
-    set(
-      "activeBg",
-      mobile
-        ? colors.inputGrey
-        : active === "dark"
-          ? "rgba(255,194,71,.16)"
-          : "#20252b",
-    );
-    set(
-      "activeText",
-      mobile
-        ? colors.controlPrimary
-        : active === "dark"
-          ? "#ffc342"
-          : "#ffffff",
-    );
-    set(
-      "fieldBg",
-      mobile ? (colors.inputLight ?? colors.inputGrey) : colors.inputGrey,
-    );
+    set("searchBg", mobile ? (active === "dark" ? "#171c22" : colors.inputGrey) : webField);
+    set("searchBorder", mobile ? (active === "dark" ? "#373f49" : "#c8d0d8") : tokens["--ui-control-border"]);
+    set("searchFocusBorder", mobile ? (active === "dark" ? "#515d6b" : "#c8d0d8") : tokens["--ui-control-border-hover"]);
+    set("optionSelectedBg", mobile ? (active === "dark" ? "rgba(250,192,76,.14)" : "#eef1f4") : tokens["--ui-option-active-bg"]);
+    set("optionSelectedText", mobile ? (active === "dark" ? accent : "#20252b") : tokens["--ui-tab-active-text"]);
+    set("dangerBg", mobile
+      ? (active === "dark" ? "rgba(224,82,82,.12)" : "#fff1f1")
+      : tokens["--ui-button-regular-danger-bg"] ?? tokens["--ui-button-danger-bg"]);
+    set("dangerText", mobile ? colors.error : tokens["--ui-button-regular-danger-text"] ?? tokens["--ui-button-danger-text"]);
+    set("dangerBorder", mobile ? colors.error : tokens["--ui-button-regular-danger-border"] ?? tokens["--ui-button-danger-border"]);
+    set("activeBg", mobile ? colors.inputGrey : tokens["--ui-tab-active-bg"]);
+    set("activeText", mobile ? accent : tokens["--ui-tab-active-text"]);
+    set("activeBorder", activeBorder);
+    set("activeRing", mobile ? "none" : tokens["--ui-tab-active-ring"]);
+    set("fieldBg", mobile ? (colors.inputLight ?? colors.inputGrey) : webField);
     const view = root.ownerDocument.defaultView;
     const layout = next?.layout;
     const width = layout?.width || view.innerWidth,
@@ -488,7 +405,7 @@ export function defineComponents(registry = globalThis.customElements) {
         :host([size=small]){--s24-glyph-size:var(--s24-glyph-small)}:host([size=medium]){--s24-glyph-size:var(--s24-glyph-medium)}
         ::slotted(svg){width:calc(var(--s24-glyph-size)*var(--s24-native-icon-scale));height:calc(var(--s24-glyph-size)*var(--s24-native-icon-scale))}
         :host button{padding:0;width:var(--s24-circle-large-size);height:var(--s24-circle-large-size);min-height:var(--s24-circle-large-size);border-radius:var(--s24-icon-radius)}
-        :host(:not([variant])) button,:host([variant=secondary]) button{background:var(--s24-circle-bg);color:var(--s24-muted)}
+        :host(:not([variant])) button,:host([variant=secondary]) button{background:var(--s24-circle-bg);color:var(--s24-muted);border-color:var(--s24-icon-border)}
         :host([size=small]) button{width:var(--s24-circle-small-size);height:var(--s24-circle-small-size);min-height:var(--s24-circle-small-size)}
         :host([size=medium]) button{width:var(--s24-circle-medium-size);height:var(--s24-circle-medium-size);min-height:var(--s24-circle-medium-size)}
         :host([light-grey]) button{background:var(--s24-surface)}
@@ -1878,7 +1795,7 @@ export function defineComponents(registry = globalThis.customElements) {
     }
     constructor() {
       super(
-        '<style>.tab-inner{display:contents}:host{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--s24-border);border-radius:var(--s24-tab-radius);padding:var(--s24-tab-padding);color:var(--s24-muted);font-size:var(--s24-control-size);white-space:nowrap;flex-shrink:0;cursor:pointer}:host([aria-selected=true]){background:var(--s24-active-bg);border-color:var(--s24-accent);color:var(--s24-active-text)}:host(:focus-visible){outline:2px solid var(--s24-accent);outline-offset:2px}:host([disabled]){opacity:.45;cursor:not-allowed}</style><span class="tab-inner"><slot></slot><span class="tab-count" hidden></span></span>',
+        '<style>.tab-inner{display:contents}:host{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--s24-border);border-radius:var(--s24-tab-radius);padding:var(--s24-tab-padding);color:var(--s24-muted);font-size:var(--s24-control-size);white-space:nowrap;flex-shrink:0;cursor:pointer}:host([aria-selected=true]){background:var(--s24-active-bg);border-color:var(--s24-active-border);color:var(--s24-active-text);box-shadow:var(--s24-active-ring)}:host(:focus-visible){outline:2px solid var(--s24-accent);outline-offset:2px}:host([disabled]){opacity:.45;cursor:not-allowed}</style><span class="tab-inner"><slot></slot><span class="tab-count" hidden></span></span>',
       );
     }
   }

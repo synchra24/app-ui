@@ -60,7 +60,7 @@ npm install @synchra24/app-ui
 
 [Пакет на npm](https://www.npmjs.com/package/@synchra24/app-ui).
 Для установки подготовленного архива вместо реестра:
-`npm install ./synchra24-app-ui-0.3.0.tgz`.
+`npm install ./synchra24-app-ui-0.3.1.tgz`.
 
 Без SDK можно передать тему и платформу явно:
 
